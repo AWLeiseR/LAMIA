@@ -104,7 +104,7 @@ if __name__ == '__main__':
   # Filtro das linhas que alcançaram a meta
   linhas_filtradas = list(filter(meta, central))
   # criação da lista somente com os numeros das linhas que alcançaram a meta
-  numeros = list(map(lambda linha: linha.numero_linha, linhas_filtradas))
+  numeros = [linha.numero_linha for linha in linhas_filtradas ]
   print('Linhas que passaram a meta:',numeros)
   # Uso do reduce para calcular o tempo total de atendimento
   def somar(a,linha):
