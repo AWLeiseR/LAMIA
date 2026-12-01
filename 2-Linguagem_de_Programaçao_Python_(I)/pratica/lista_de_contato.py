@@ -58,29 +58,53 @@ if __name__ == '__main__':
   c2.registrar_chamada(120)
   c2.registrar_chamada(120)
 
-# função para extração do ddd dos telefones
-def extrair_ddd(str):
-    return str[:2]
+  # função para extração do ddd dos telefones
+  def extrair_ddd(str):
+      return str[:2]
 
-# Loop para extrair os ddds e colocar em uma conjunto que não aceita valores repretidos
-for item in agenda:
-  ddd.add(extrair_ddd(item.telefone))
+  # Loop para extrair os ddds e colocar em uma conjunto que não aceita valores repretidos
+  for item in agenda:
+    ddd.add(extrair_ddd(item.telefone))
 
-# loop para contabilizar os numeros por categoria
-for item in agenda:
-  cat = item.categoria
-  relatorio_categorias[cat] += 1
+  # loop para contabilizar os numeros por categoria
+  for item in agenda:
+    cat = item.categoria
+    relatorio_categorias[cat] += 1
 
-# impressão dos dados
-print('---- Relatorios ----')
-for item, valor in relatorio_categorias.items():
-  print(item, ':', valor)
+  # impressão dos dados
+  print('---- Relatorios ----')
+  for item, valor in relatorio_categorias.items():
+    print(item, ':', valor)
 
-print(' ---- DDDs distintos dos contatos ---- ')
-for item in ddd:
-  print(item, end=' ')
+  print(' ---- DDDs distintos dos contatos ---- ')
+  for item in ddd:
+    print(item, end=' ')
 
-print('\n ---- Contatos da agenda ---- ')
+  print('\n ---- Contatos da agenda ---- ')
 
-for contato in agenda:
-  print(f"Contato: {contato.nome} | Telefone: {contato.telefone} | Chamadas: {contato.chamadas} | Categoria: {contato.categoria}")
+  for contato in agenda:
+    print(f"Contato: {contato.nome} | Telefone: {contato.telefone} | Chamadas: {contato.chamadas} | Categoria: {contato.categoria}")
+
+  print('\n ---- Busca Interativa ---- ')
+  while True:
+    busca = input('Digite um nome para buscar (ou "sair"): ')
+
+    if busca == 'sair':
+      break
+    
+    if not busca:
+      print('nenhuma buca inserida')
+      continue
+
+    encontrado = False
+    for contato in agenda:
+      if busca == contato.nome:  
+        encontrado = True
+        print(f'Encontrado: {contato.nome} | Tel: {contato.telefone} | Categoria: {contato.categoria} | Favorito: {contato.favorito}')
+        if not contato.favorito:
+          fav = input('Deseja favoritar? s/n: ')
+          contato.favorito = True if fav == 's' else False
+        break
+
+    if not encontrado:
+      print('Contato não encontrado.')
